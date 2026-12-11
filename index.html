@@ -7,7 +7,47 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="テニス組合せ">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Gem_Ver.12.2_テニス組合せ_2026/12/09</title>
+<meta name="theme-color" content="#f1f5f9">
+<title>Gem_Ver.12.3_テニス組合せ_2026/12/09</title>
+<script>
+// Android / iOS ホーム画面追加時の全画面（standalone）表示用マニフェスト＆アイコン動的生成
+(function setupStandalonePWA() {
+  try {
+    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <rect width="512" height="512" rx="112" fill="#15803d"/>
+      <circle cx="256" cy="256" r="154" fill="#a3e635" stroke="#ffffff" stroke-width="18"/>
+      <path d="M138 158 C215 215, 215 297, 138 354" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
+      <path d="M374 158 C297 215, 297 297, 374 354" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
+    </svg>`;
+    const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+    const appleIcon = document.createElement('link');
+    appleIcon.rel = 'apple-touch-icon';
+    appleIcon.href = iconUrl;
+    document.head.appendChild(appleIcon);
+
+    const manifest = {
+      name: 'テニス組合せ',
+      short_name: 'テニス組合せ',
+      start_url: window.location.href,
+      scope: window.location.origin + '/',
+      display: 'standalone',
+      orientation: 'portrait',
+      background_color: '#f1f5f9',
+      theme_color: '#f1f5f9',
+      icons: [
+        { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+        { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+      ]
+    };
+    const manifestUrl = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = manifestUrl;
+    document.head.appendChild(link);
+  } catch (e) {}
+})();
+</script>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -1408,7 +1448,7 @@
   </main>
 
   <!-- 画面最下段タイトル（通常は見えない位置へ配置） -->
-  <footer class="bottom-footer-title">Gem_Ver.12.2_テニス組合せ_2026/12/09</footer>
+  <footer class="bottom-footer-title">Gem_Ver.12.3_テニス組合せ_2026/12/09</footer>
 </div>
 
 <!-- 下部・位置指定確認モーダル -->
@@ -1429,11 +1469,11 @@
 
 <script>
 /**
- * Gem_Ver.12.2_テニス組合せ_2026/12/09
+ * Gem_Ver.12.3_テニス組合せ_2026/12/09
  * 単一HTML・外部ライブラリ不要・スマホ縦画面最適化・ホーム画面全画面対応
  */
 
-const STORAGE_KEY = 'gem_ver12_2_tennis_rotation_261209_v1';
+const STORAGE_KEY = 'gem_ver12_3_tennis_rotation_261209_v1';
 
 // 登録メンバー14名マスタ（レベルは 1:普通 / 2:上級 の2段階：高橋・目黒のみ2上級）
 const INITIAL_MEMBERS = [
